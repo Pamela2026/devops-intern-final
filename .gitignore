@@ -1,0 +1,25 @@
+# IDE metadata
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*:Zone.Identifier
+*.stackdump
+# Secrets / local config
+.env
+*.pem
+*.key
+*.crt
+# Build / runtime artefacts
+*.tar
+*.log
+node_modules/
+
