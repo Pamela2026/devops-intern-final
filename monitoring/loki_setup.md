@@ -11,10 +11,8 @@ curl -s localhost:3100/ready        # expect: ready
 ```
 
 Observed output:
-
-```text
-TODO: paste `docker compose ps` and the /ready output
-```
+![Compose services running](../docs/screenshots/monitoring-compose-services.png)
+![Loki readiness endpoint response](../docs/screenshots/loki-readiness-response.png)
 
 ## 2. Label set applied (promtail-config.yaml)
 
@@ -26,10 +24,8 @@ TODO: paste `docker compose ps` and the /ready output
 | `service` | Compose service name (non-Nomad containers) | `grafana` |
 
 Check labels: `curl -s localhost:3100/loki/api/v1/labels`
-
-```text
-TODO: paste output
 ```
+![Loki labels API response](../docs/screenshots/loki-labels-api-response.png)
 
 ## 3. Generating traffic
 
@@ -38,6 +34,9 @@ PORT=29185   # dynamic port from `nomad alloc status`
 for i in 1 2 3; do curl -s -o /dev/null localhost:$PORT/; done
 for i in 1 2 3; do curl -s -o /dev/null localhost:$PORT/does-not-exist; done   # deliberate 404s
 ```
+
+![Generated NGINX requests visible in Grafana Explore](../docs/screenshots/grafana-nginx-job-logs.png)
+![Generated 404 responses visible in Grafana Explore](../docs/screenshots/grafana-404-response-query.png)
 
 ## 4. LogQL queries and results
 
@@ -51,19 +50,15 @@ Run in Grafana → Explore (http://localhost:3000, data source *Loki*).
 
 Results:
 
-```text
-TODO: paste/describe results per query
-```
-
-Screenshot: `docs/screenshots/grafana-explore.png`
-
-![Grafana Explore](../docs/screenshots/grafana-explore.png)
+![NGINX job logs in Grafana Explore](../docs/screenshots/grafana-nginx-job-logs.png)
+![LogQL pattern query in Grafana Explore](../docs/screenshots/grafana-logql-query.png)
+![404 response query in Grafana Explore](../docs/screenshots/grafana-404-response-query.png)
+![404 response rate query in Grafana Explore](../docs/screenshots/grafana-404-rate-query.png)
 
 ## 5. Problems and fixes
 
 | Problem | Cause | Fix |
 |---|---|---|
-| TODO | TODO | TODO |
 | Promtail shows as unhealthy and its healthcheck reports `exec: "wget": executable file not found in $PATH` | The Promtail image does not include `wget` (or BusyBox), so the configured HTTP probe cannot run; this does not by itself mean Promtail failed to start | Remove the invalid Promtail healthcheck rather than relying on a missing utility. Confirm Promtail started and discovered containers with `docker logs monitoring-promtail-1`; verify ingestion in Grafana Explore |
 
-Possible issues to watch for: no streams appear (Promtail cannot read `/var/run/docker.sock`, or the container started before Promtail's 5s refresh); `permission denied` on the socket; Loki rejecting logs as "too old" (clock/`reject_old_samples_max_age`); Nomad container not labelled because the job was run before the `labels` block was added.
+![Promtail healthcheck failure caused by the missing wget utility](../docs/screenshots/promtail-missing-wget-healthcheck.png)
