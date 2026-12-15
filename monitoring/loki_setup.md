@@ -11,6 +11,7 @@ curl -s localhost:3100/ready        # expect: ready
 ```
 
 Observed output:
+
 ![Compose services running](../docs/screenshots/monitoring-compose-services.png)
 ![Loki readiness endpoint response](../docs/screenshots/loki-readiness-response.png)
 
@@ -23,8 +24,8 @@ Observed output:
 | `nomad_alloc_id` | `nomad_alloc_id` docker label, set in the Nomad job's `labels` block | `3f1c...` |
 | `service` | Compose service name (non-Nomad containers) | `grafana` |
 
-Check labels: `curl -s localhost:3100/loki/api/v1/labels`
-```
+Check labels with `curl -s localhost:3100/loki/api/v1/labels`:
+
 ![Loki labels API response](../docs/screenshots/loki-labels-api-response.png)
 
 ## 3. Generating traffic
