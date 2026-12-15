@@ -1,0 +1,34 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: docker
+    docker_sd_configs:
+      - host: unix:///var/run/docker.sock
+        refresh_interval: 5s
+    relabel_configs:
+      # container: container name without the leading slash
+      - source_labels: ['__meta_docker_container_name']
+        regex: '/(.*)'
+        target_label: container
+      # job: defaults to "docker", overridden by the Nomad job name when present
+      - target_label: job
+        replacement: docker
+      - source_labels: ['__meta_docker_container_label_nomad_job']
+        regex: '(.+)'
+        target_label: job
+      # Nomad allocation id, set through docker labels in the job spec
+      - source_labels: ['__meta_docker_container_label_nomad_alloc_id']
+        regex: '(.+)'
+        target_label: nomad_alloc_id
+      # service: compose service name (for non-Nomad containers)
+      - source_labels: ['__meta_docker_container_label_com_docker_compose_service']
+        regex: '(.+)'
+        target_label: service
