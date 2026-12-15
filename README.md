@@ -178,4 +178,5 @@ See the [Loki setup record](monitoring/loki_setup.md) for screenshots of Grafana
 * The image is `latest`-tagged in GHCR for convenience, but deployments use the SHA tag.
 * `pipefail` makes the scripts bash-specific rather than strictly POSIX sh.
 * No image vulnerability scanning (e.g. Trivy), no image signing, no automated Nomad deploy from CI.
-* With more time: add Trivy to CI, deploy from CI to Nomad, add Loki retention and alerting, run Nomad in a proper multi-node setup.
+* CI build jobs are not yet scoped to relevant file or path changes, so documentation-only commits and pull requests still trigger the full pipeline.
+* With more time: add Trivy to CI, scope build jobs to relevant commits/PRs, deploy from CI to Nomad, add Loki retention and alerting, run Nomad in a proper multi-node setup.
