@@ -1,7 +1,7 @@
 variable "image" {
   type        = string
   description = "Image repository on GHCR (lowercase)."
-  default     = "ghcr.io/Pamela2026/devops-intern-final"
+  default     = "ghcr.io/pamela2026/devops-intern-final"
 }
 
 variable "image_tag" {
